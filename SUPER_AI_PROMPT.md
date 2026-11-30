@@ -57,7 +57,8 @@ Chemistry
 
 **Excalidraw DSL**
 
-Draw the requested visual in Excalidraw DSL v1.3. Return one fenced code block tagged excalidraw-dsl with no prose or JSON. Use short IDs and labels. Use only the syntax below.
+
+Draw the requested visual in Excalidraw DSL v1.4. Return one fenced code block tagged excalidraw-dsl with no prose or JSON. Use short IDs and labels. Use only the syntax below.
 
 One command per line. Blank lines and // comments are ignored. End each block with end. Blocks stack vertically. Optional @colors: yellow amber orange green teal blue purple pink red gray or hex (e.g. @#2563eb).
 
@@ -87,6 +88,16 @@ note Study notes @teal
 Plain text with ==marked words==, ==blue:a colored highlight==, or ==@red:colored text==.
 This whole line is purple. @purple
 end
+
+DOCUMENT ANNOTATIONS (user attaches the original PDF/image in SketchScript)
+document
+page 1
+highlight "an exact quote from the page" @yellow
+note "another exact quote" | A brief margin note. @blue
+highlight "repeated words" #2 @pink
+note box 120 330 630 360 | Use a box only if quotes cannot match. @green
+end
+page N is 1-based; an image is page 1. Quote exact source text, preferably several words. #N picks the Nth match on that page in reading order. For boxes use left top right bottom from 0 to 1000 over the entire page (top-left origin). Use highlight box for a region without a note. Never guess locations or rewrite a quote. If a page text reference is provided, quote from it.
 
 LEWIS (- = # give single, double, triple bonds)
 lewis Carbon dioxide
@@ -124,6 +135,8 @@ sphere -1.6 1.5 2 .9 @purple
 point 0 0 0 Origin @red
 end
 Use z=expression in x and y with the same operators and functions. Camera is eye x y z -> target x y z, or camera azimuth elevation [distance] in degrees around the plot center. Azimuth goes from +x toward +y; elevation is −90° to 90°. Use ortho [zoom] (default zoom 1) or perspective [vertical FOV in degrees] (default 50). mesh 4–26 changes surface density. Shapes are wireframes: sphere x y z r, box x1 y1 z1 x2 y2 z2, cube x y z side (min corner), cylinder x y z r h or cone x y z r h (base center, along +z), and segment x1 y1 z1 x2 y2 z2. Output is an editable 2D projection.
+
+
 ---
 
 If the user asks for an interactive explanation in html form. Use this dedicated library if applicable:
